@@ -9,7 +9,8 @@ public class Reservasi {
         this.tamu = tamu;
         this.kamar = kamar;
         this.lama = lama;
-        kamar.setTersedia(false);
+        // Kurangi jumlah kamar tersedia
+        kamar.setJumlahTersedia(kamar.getJumlahTersedia() - 1);
     }
 
     public double totalBayar() {

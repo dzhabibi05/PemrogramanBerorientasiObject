@@ -3,12 +3,21 @@ package model;
 public class Kamar {
     protected int nomor;
     protected double harga;
-    protected boolean tersedia;
+    protected int jumlahTersedia;
+    protected int jumlahTotal;
 
     public Kamar(int nomor, double harga) {
         this.nomor = nomor;
         this.harga = harga;
-        this.tersedia = true;
+        this.jumlahTersedia = 5;
+        this.jumlahTotal = 5;
+    }
+
+    public Kamar(int nomor, double harga, int jumlahTotal) {
+        this.nomor = nomor;
+        this.harga = harga;
+        this.jumlahTersedia = jumlahTotal;
+        this.jumlahTotal = jumlahTotal;
     }
 
     public double hitungHarga(int malam) {
@@ -16,7 +25,7 @@ public class Kamar {
     }
 
     public String getInfo() {
-        return "Kamar " + nomor + " - Rp" + harga + " (" + (tersedia ? "Tersedia" : "Terisi") + ")";
+        return "Kamar " + nomor + " - Rp" + harga + " (Tersedia: " + jumlahTersedia + "/" + jumlahTotal + ")";
     }
 
     public int getNomor() {
@@ -27,11 +36,23 @@ public class Kamar {
         return harga;
     }
 
-    public boolean isTersedia() {
-        return tersedia;
+    public int getJumlahTersedia() {
+        return jumlahTersedia;
     }
 
-    public void setTersedia(boolean tersedia) {
-        this.tersedia = tersedia;
+    public void setJumlahTersedia(int jumlahTersedia) {
+        this.jumlahTersedia = jumlahTersedia;
+    }
+
+    public int getJumlahTotal() {
+        return jumlahTotal;
+    }
+
+    public void setJumlahTotal(int jumlahTotal) {
+        this.jumlahTotal = jumlahTotal;
+    }
+
+    public boolean isAvailable() {
+        return jumlahTersedia > 0;
     }
 }
